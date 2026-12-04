@@ -14,6 +14,14 @@
   --accent-deload:#8B85A6;
   --accent-done:#6B9E5A;
   --accent-deviation:#CC5B8C;
+  /* Festive touch for this block's run (KW49 2026 - KW3 2027) - decorative
+     only, kept separate from the week-type accents above so the
+     Volumen/Intensität/Maximum/Deload color coding stays unambiguous.
+     Safe to remove this block and its few usages once the plan ends. */
+  --accent-xmas-gold:#CBA35C;
+  --accent-xmas-red:#A8413F;
+  --accent-xmas-green:#3E6B52;
+  --accent-xmas-ice:#9FC6D9;
   --radius:14px;
 }
 *{box-sizing:border-box;}
@@ -21,6 +29,18 @@ html,body{
   margin:0;
   padding:0;
   background:var(--bg);
+}
+body{
+  /* Faint static snowfall texture - cheap (no animation/JS), dark-theme
+     friendly, and unobtrusive enough not to fight the data on screen. */
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(255,255,255,0.05) 1px, transparent 1.4px),
+    radial-gradient(circle at 70% 28%, rgba(255,255,255,0.04) 1px, transparent 1.4px),
+    radial-gradient(circle at 40% 55%, rgba(255,255,255,0.035) 1px, transparent 1.4px),
+    radial-gradient(circle at 90% 70%, rgba(255,255,255,0.05) 1px, transparent 1.4px),
+    radial-gradient(circle at 20% 85%, rgba(255,255,255,0.04) 1px, transparent 1.4px);
+  background-size: 180px 220px;
+  background-attachment:fixed;
 }
 #app{
   font-family:'Inter',sans-serif;
@@ -35,6 +55,24 @@ html,body{
   align-items:flex-start;
   justify-content:space-between;
   margin-bottom:12px;
+  position:relative;
+  padding-top:8px;
+}
+.header::before{
+  /* Thin garland stripe - the only "loud" festive element, everything
+     else stays muted to fit the app's dark/quiet look. */
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:3px;
+  border-radius:2px;
+  background:linear-gradient(90deg, var(--accent-xmas-red), var(--accent-xmas-gold), var(--accent-xmas-green));
+}
+.title .xmas-deco{
+  color:var(--accent-xmas-ice);
+  font-size:16px;
+  vertical-align:2px;
+  margin:0 2px;
 }
 .toolbar{
   display:flex;
@@ -55,7 +93,7 @@ html,body{
   border-radius:10px;
   cursor:pointer;
 }
-.toolbar-btn:hover{ color:var(--text); border-color:var(--text-faint); }
+.toolbar-btn:hover{ color:var(--text); border-color:var(--accent-xmas-gold); }
 
 .reset-order-btn{
   display:block;
@@ -181,7 +219,7 @@ html,body{
 .day-tab.active{
   background:var(--bg-elev-2);
   color:var(--text);
-  border-color:var(--text-faint);
+  border-color:var(--accent-xmas-gold);
 }
 .day-tab .sub{
   display:block;
@@ -484,6 +522,16 @@ html,body{
   align-items:stretch;
   gap:10px;
   text-align:center;
+  position:relative;
+  padding-top:11px;
+}
+.lock-card::before{
+  content:'';
+  position:absolute;
+  top:0; left:10%; right:10%;
+  height:3px;
+  border-radius:2px;
+  background:linear-gradient(90deg, var(--accent-xmas-red), var(--accent-xmas-gold), var(--accent-xmas-green));
 }
 .lock-title{
   font-family:'Oswald',sans-serif;
@@ -492,6 +540,12 @@ html,body{
   letter-spacing:1px;
   text-transform:uppercase;
   color:var(--text);
+}
+.lock-title .xmas-deco{
+  color:var(--accent-xmas-ice);
+  font-size:16px;
+  vertical-align:2px;
+  margin:0 2px;
 }
 .lock-subtitle{
   font-size:12px;

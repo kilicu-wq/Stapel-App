@@ -416,7 +416,7 @@ function render() {
 
   html += `<div class="header">
     <div>
-      <div class="title">STAPEL</div>
+      <div class="title"><span class="xmas-deco">❄</span>STAPEL<span class="xmas-deco">❄</span></div>
       <div class="subtitle">Wave-Periodisierung · Block 5 · KW49 (2026) – KW3 (2027)</div>
     </div>
   </div>`;
