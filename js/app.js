@@ -51,6 +51,7 @@ function ex(key, name, scheme, weeks, extra) {
 // Default notes to restore alongside the Ergebnis defaults (see
 // seedDefaults). Empty for a freshly started block - nothing trained yet.
 const NOTES_DEFAULTS = {
+  B: { '49-2026': 'Klimmzüge (assistiert) – Referenz: 35 kg Unterstützung × 10.' },
   C: { 44: 'Wadenheben ab KW44 stehend statt sitzend.' }
 };
 
@@ -72,8 +73,8 @@ const DAYS = [
         '53-2026': ['30×12'], '1-2027': ['32,5×12'], '2-2027': ['30×12'], '3-2027': ['17,5×12']
       }),
       ex('schraegbank-kh', 'Schrägbank (KH)', '3×10/6/10/5/10/6/10', {
-        '49-2026': ['26×10'], '50-2026': ['30×6'], '51-2026': ['26×10'], '52-2026': ['36×5'],
-        '53-2026': ['28×10'], '1-2027': ['32×6'], '2-2027': ['28×10'], '3-2027': ['18×8']
+        '49-2026': ['26×10'], '50-2026': ['28×6'], '51-2026': ['26×10'], '52-2026': ['34×5'],
+        '53-2026': ['26×10'], '1-2027': ['30×6'], '2-2027': ['28×10'], '3-2027': ['18×8']
       }),
       ex('seitheben-kh', 'Seitheben (KH)', '2×12', {
         '49-2026': ['10×12'], '50-2026': ['12×12'], '51-2026': ['10×12'], '52-2026': ['12×12'],
@@ -88,12 +89,12 @@ const DAYS = [
         '53-2026': ['12×12'], '1-2027': ['14×12'], '2-2027': ['14×12'], '3-2027': ['8×12']
       }),
       ex('dips', 'Dips', '3×10/6/10/5/10/6/10', {
-        '49-2026': ['KG×10'], '50-2026': ['+15kg×6'], '51-2026': ['KG×10'], '52-2026': ['+22,5kg×5'],
-        '53-2026': ['+5kg×10'], '1-2027': ['+17,5kg×6'], '2-2027': ['+5kg×10'], '3-2027': ['KG×6']
-      }),
+        '49-2026': ['KG×10'], '50-2026': ['−5kg×6'], '51-2026': ['−10kg×10'], '52-2026': ['KG×5'],
+        '53-2026': ['−5kg×10'], '1-2027': ['KG×6'], '2-2027': ['−5kg×10'], '3-2027': ['−15kg×6']
+      }, { hint: 'Minus = Unterstützung an der Maschine' }),
       ex('trizeps-overhead-kabel', 'Trizeps Overhead Kabel', '3×12', {
-        '49-2026': ['20×12'], '50-2026': ['22,5×12'], '51-2026': ['20×12'], '52-2026': ['25×12'],
-        '53-2026': ['22,5×12'], '1-2027': ['25×12'], '2-2027': ['22,5×12'], '3-2027': ['12,5×12']
+        '49-2026': ['20×12'], '50-2026': ['25×12'], '51-2026': ['25×12'], '52-2026': ['27,5×12'],
+        '53-2026': ['25×12'], '1-2027': ['27,5×12'], '2-2027': ['27,5×12'], '3-2027': ['15×12']
       })
     ]
   },
@@ -108,27 +109,34 @@ const DAYS = [
         '49-2026': ['50×10'], '50-2026': ['62,5×6'], '51-2026': ['52,5×10'], '52-2026': ['72,5×5'],
         '53-2026': ['52,5×10'], '1-2027': ['65×6'], '2-2027': ['55×10'], '3-2027': ['32,5×8']
       }),
+      // Only trained through KW49 - the plan moves on to Negative Klimmzüge
+      // from KW50. KW49 stays exactly as recorded; no later weeks defined,
+      // so its card simply stops appearing from KW50 onward.
       ex('klimmzuege-assistiert', 'Klimmzüge (assistiert)', '3×10/6/10/5/10/6/10', {
-        '49-2026': ['Test → X×10'], '50-2026': ['X−10×6'], '51-2026': ['X−5×10'],
-        '52-2026': ['1× ohne Hilfe + X−15×5'], '53-2026': ['X−7,5×10'], '1-2027': ['X−15×6'],
-        '2-2027': ['X−10×10'], '3-2027': ['X+10×8']
+        '49-2026': ['Test → X×10']
       }, { hint: 'X = Unterstützung in kg aus KW49, wird danach nachgetragen. Intensität/Maximum: nach letztem Satz 2–3 Negative (4–5 Sek ablassen).' }),
+      ex('latzug-weit', 'Latzug (weit)', '4×10/6/10/5/10/6/10', {
+        '49-2026': ['65×10'], '50-2026': ['77,5×6'], '51-2026': ['70×10'], '52-2026': ['85×5'],
+        '53-2026': ['72,5×10'], '1-2027': ['80×6'], '2-2027': ['72,5×10'], '3-2027': ['47,5×8']
+      }, { hint: 'Straps nur bei schweren Sätzen in Intensitäts- und Maximumwochen' }),
       ex('hammer-curl', 'Hammer Curl (KH, Fat Grips)', '3×12', {
         '49-2026': ['12×12'], '50-2026': ['14×12'], '51-2026': ['12×12'], '52-2026': ['14×12'],
         '53-2026': ['12×12'], '1-2027': ['14×12'], '2-2027': ['14×12'], '3-2027': ['8×12']
       }, { hint: 'Mit Fat Grips' }),
-      ex('latzug-weit', 'Latzug (weit)', '3×10/6/10/5/10/6/10', {
-        '49-2026': ['65×10'], '50-2026': ['72,5×6'], '51-2026': ['67,5×10'], '52-2026': ['80×5'],
-        '53-2026': ['67,5×10'], '1-2027': ['75×6'], '2-2027': ['70×10'], '3-2027': ['45×8']
-      }, { hint: 'Straps nur bei schweren Sätzen in Intensitäts- und Maximumwochen' }),
-      ex('reverse-flys-kabel', 'Reverse Flys Kabel', '2×12', {
-        '49-2026': ['5×12'], '50-2026': ['7,5×12'], '51-2026': ['5×12'], '52-2026': ['7,5×12'],
-        '53-2026': ['7,5×12'], '1-2027': ['10×12'], '2-2027': ['7,5×12'], '3-2027': ['5×12']
-      }),
       ex('kabelrudern-sitzend', 'Kabelrudern sitzend', '3×10/6/10/5/10/6/10', {
         '49-2026': ['55×10'], '50-2026': ['65×6'], '51-2026': ['57,5×10'], '52-2026': ['72,5×5'],
         '53-2026': ['60×10'], '1-2027': ['67,5×6'], '2-2027': ['60×10'], '3-2027': ['40×8']
       }, { hint: 'Fat Grips optional nur in Volumenwochen, dann −10–15 % Gewicht' }),
+      ex('reverse-flys-kabel', 'Reverse Flys Kabel', '2×12', {
+        '49-2026': ['5×12'], '50-2026': ['12,5×12'], '51-2026': ['10×12'], '52-2026': ['15×12'],
+        '53-2026': ['12,5×12'], '1-2027': ['15×12'], '2-2027': ['12,5×12'], '3-2027': ['7,5×12']
+      }),
+      // New from KW50, continuing where Klimmzüge (assistiert) left off -
+      // no KW49 entry since it wasn't part of the plan yet.
+      ex('negative-klimmzuege', 'Negative Klimmzüge', '3 Sätze (negativ)', {
+        '50-2026': ['3×4'], '51-2026': ['3×3'], '52-2026': ['1 Versuch ohne Hilfe + 3×3'],
+        '53-2026': ['3×4'], '1-2027': ['3×5'], '2-2027': ['3×4'], '3-2027': ['2×2']
+      }, { hint: 'Hochspringen/Hocker, 4–5 Sek kontrolliert ablassen' }),
       ex('farmers-carry-kh', "Farmer's Carry (KH)", '3 Sätze auf Zeit', {
         '49-2026': ['2×24kg 40s'], '50-2026': ['2×30kg 30s'], '51-2026': ['2×26kg 40s'], '52-2026': ['2×34kg 30s'],
         '53-2026': ['2×28kg 40s'], '1-2027': ['2×32kg 30s'], '2-2027': ['2×28kg 40s'], '3-2027': ['2×20kg 30s']
@@ -139,32 +147,32 @@ const DAYS = [
     id: 'C', label: 'Beine + Core', cardio: true,
     exercises: [
       ex('kniebeugen-lh', 'Kniebeugen (LH)', '4×10/6/10/5/10/6/10', {
-        '49-2026': ['67,5×10'], '50-2026': ['75×6'], '51-2026': ['70×10'], '52-2026': ['85×5'],
+        '49-2026': ['67,5×10'], '50-2026': ['77,5×6'], '51-2026': ['72,5×10'], '52-2026': ['85×5'],
+        '53-2026': ['72,5×10'], '1-2027': ['80×6'], '2-2027': ['75×10'], '3-2027': ['45×8']
+      }),
+      ex('hip-thrust-lh', 'Hip Thrust (LH)', '3×10/6/10/5/10/6/10', {
+        '49-2026': ['67,5×10'], '50-2026': ['75×6'], '51-2026': ['70×10'], '52-2026': ['82,5×5'],
         '53-2026': ['70×10'], '1-2027': ['77,5×6'], '2-2027': ['72,5×10'], '3-2027': ['45×8']
       }),
-      ex('wadenheben', 'Wadenheben (stehend)', '3×15', {
-        '49-2026': ['45×15'], '50-2026': ['50×15'], '51-2026': ['47,5×15'], '52-2026': ['55×15'],
-        '53-2026': ['47,5×15'], '1-2027': ['52,5×15'], '2-2027': ['50×15'], '3-2027': ['30×15']
-      }),
       ex('rum-kreuzheben-lh', 'Rum. Kreuzheben (LH)', '3×10/6/10/5/10/6/10', {
-        '49-2026': ['65×10'], '50-2026': ['77,5×6'], '51-2026': ['67,5×10'], '52-2026': ['87,5×5'],
-        '53-2026': ['67,5×10'], '1-2027': ['80×6'], '2-2027': ['70×10'], '3-2027': ['45×8']
+        '49-2026': ['65×10'], '50-2026': ['77,5×6'], '51-2026': ['70×10'], '52-2026': ['87,5×5'],
+        '53-2026': ['70×10'], '1-2027': ['80×6'], '2-2027': ['72,5×10'], '3-2027': ['45×8']
       }),
       ex('pallof-press-kabel', 'Pallof Press (Kabel)', '3×12/Seite', {
-        '49-2026': ['10×12'], '50-2026': ['12,5×12'], '51-2026': ['10×12'], '52-2026': ['15×12'],
-        '53-2026': ['12,5×12'], '1-2027': ['15×12'], '2-2027': ['12,5×12'], '3-2027': ['7,5×12']
+        '49-2026': ['10×12'], '50-2026': ['17,5×12'], '51-2026': ['15×12'], '52-2026': ['20×12'],
+        '53-2026': ['17,5×12'], '1-2027': ['20×12'], '2-2027': ['17,5×12'], '3-2027': ['10×12']
       }),
       ex('ausfallschritte', 'Bulgarian Split Squats', '3×10/Seite', {
         '49-2026': ['10×10'], '50-2026': ['12×10'], '51-2026': ['10×10'], '52-2026': ['12×10'],
         '53-2026': ['10×10'], '1-2027': ['12×10'], '2-2027': ['12×10'], '3-2027': ['6×10']
       }),
       ex('beinbeuger', 'Beinbeuger sitzend', '3×10/6/10/5/10/6/10', {
-        '49-2026': ['40×10'], '50-2026': ['45×6'], '51-2026': ['42,5×10'], '52-2026': ['52,5×5'],
-        '53-2026': ['42,5×10'], '1-2027': ['47,5×6'], '2-2027': ['45×10'], '3-2027': ['27,5×8']
+        '49-2026': ['40×10'], '50-2026': ['40×6'], '51-2026': ['37,5×10'], '52-2026': ['47,5×5'],
+        '53-2026': ['37,5×10'], '1-2027': ['42,5×6'], '2-2027': ['40×10'], '3-2027': ['25×8']
       }),
-      ex('hip-thrust-lh', 'Hip Thrust (LH)', '3×10/6/10/5/10/6/10', {
-        '49-2026': ['67,5×10'], '50-2026': ['77,5×6'], '51-2026': ['70×10'], '52-2026': ['85×5'],
-        '53-2026': ['70×10'], '1-2027': ['80×6'], '2-2027': ['72,5×10'], '3-2027': ['45×8']
+      ex('wadenheben', 'Wadenheben (stehend)', '3×15', {
+        '49-2026': ['45×15'], '50-2026': ['50×15'], '51-2026': ['47,5×15'], '52-2026': ['55×15'],
+        '53-2026': ['47,5×15'], '1-2027': ['52,5×15'], '2-2027': ['50×15'], '3-2027': ['30×15']
       }),
       ex('bauchmuskel-maschine', 'Bauchmuskel Maschine', '3×15', {
         '49-2026': ['40×15'], '50-2026': ['45×15'], '51-2026': ['42,5×15'], '52-2026': ['50×15'],
@@ -218,8 +226,13 @@ function seedDefaults() {
     WEEKS.forEach(w => {
       if (!state[day.id][w]) state[day.id][w] = {};
       day.exercises.forEach(exo => {
-        const existing = state[day.id][w][exo.key];
         const wk = exo.weeks[w];
+        // An exercise that only entered or left the plan mid-block (e.g.
+        // "Negative Klimmzüge" starting KW50, or "Klimmzüge (assistiert)"
+        // ending after KW49) has no weeks[w] entry outside its active
+        // range - nothing to seed, and render() skips its card for w too.
+        if (!wk) return;
+        const existing = state[day.id][w][exo.key];
         const orig = wk.ergebnis;
         const origDone = wk.doneDefault;
         // Adopt the built-in default not just when nothing is stored yet,
@@ -386,7 +399,10 @@ function render() {
   const weekType = WEEK_TYPE[activeWeek];
   const wc = WEEK_COLOR[weekType];
 
-  const exercises = getOrderedExercises(day);
+  // Exercises that only joined or left the plan mid-block have no
+  // weeks[activeWeek] entry outside their active range - drop those for
+  // this particular week instead of showing an empty "-" placeholder card.
+  const exercises = getOrderedExercises(day).filter(exo => exo.weeks[activeWeek] && exo.weeks[activeWeek].vorgabe);
   const total = exercises.length;
   const doneCount = exercises.filter(exo => state[day.id][activeWeek][exo.key].done).length;
 
@@ -520,7 +536,7 @@ function buildExportText() {
       if (exo.hint) lines.push('  Hinweis: ' + exo.hint);
       WEEKS.forEach(w => {
         const wdata = exo.weeks[w];
-        if (!wdata.vorgabe) { return; }
+        if (!wdata || !wdata.vorgabe) { return; }
         const st = state[day.id][w][exo.key];
         const type = WEEK_TYPE[w];
         const typeText = type === 'Deload' ? 'Deload – 2 Sets' : type;
