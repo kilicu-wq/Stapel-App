@@ -30,25 +30,33 @@ html,body{
   padding:0;
   background:var(--bg);
 }
-body{
-  /* Faint static snowfall texture - cheap (no animation/JS), dark-theme
-     friendly, and unobtrusive enough not to fight the data on screen. */
+body, #app, .lock-overlay{
+  /* Snowfall texture plus a faint green/red vignette in the corners -
+     still static (no animation/JS) and still a dark, neutral center
+     behind the readable content, just a bit more clearly "festive" at
+     a glance than a single thin ribbon. */
   background-image:
-    radial-gradient(circle at 15% 12%, rgba(255,255,255,0.05) 1px, transparent 1.4px),
-    radial-gradient(circle at 70% 28%, rgba(255,255,255,0.04) 1px, transparent 1.4px),
-    radial-gradient(circle at 40% 55%, rgba(255,255,255,0.035) 1px, transparent 1.4px),
-    radial-gradient(circle at 90% 70%, rgba(255,255,255,0.05) 1px, transparent 1.4px),
-    radial-gradient(circle at 20% 85%, rgba(255,255,255,0.04) 1px, transparent 1.4px);
-  background-size: 180px 220px;
+    radial-gradient(circle at 15% 12%, rgba(255,255,255,0.11) 1.4px, transparent 1.8px),
+    radial-gradient(circle at 70% 28%, rgba(255,255,255,0.1) 1.7px, transparent 2.1px),
+    radial-gradient(circle at 40% 55%, rgba(255,255,255,0.08) 1.2px, transparent 1.6px),
+    radial-gradient(circle at 90% 70%, rgba(255,255,255,0.11) 1.5px, transparent 1.9px),
+    radial-gradient(circle at 20% 85%, rgba(255,255,255,0.085) 1.4px, transparent 1.8px),
+    radial-gradient(circle at 55% 15%, rgba(255,255,255,0.075) 1.2px, transparent 1.6px),
+    radial-gradient(circle at 85% 92%, rgba(255,255,255,0.09) 1.5px, transparent 1.9px),
+    radial-gradient(ellipse 85% 65% at 0% 0%, rgba(62,107,82,0.48), transparent 65%),
+    radial-gradient(ellipse 85% 65% at 100% 100%, rgba(168,65,63,0.4), transparent 65%);
+  background-size: 180px 220px, 180px 220px, 180px 220px, 180px 220px, 180px 220px, 180px 220px, 180px 220px, 100% 100%, 100% 100%;
   background-attachment:fixed;
 }
 #app{
   font-family:'Inter',sans-serif;
-  background:var(--bg);
+  background-color:var(--bg);
   color:var(--text);
   min-height:100vh;
   padding:calc(18px + env(safe-area-inset-top)) 14px calc(60px + env(safe-area-inset-bottom));
   -webkit-font-smoothing:antialiased;
+  position:relative;
+  z-index:1;
 }
 .header{
   display:flex;
@@ -507,7 +515,7 @@ body{
   position:fixed;
   inset:0;
   z-index:100;
-  background:var(--bg);
+  background-color:var(--bg);
   display:flex;
   align-items:center;
   justify-content:center;
