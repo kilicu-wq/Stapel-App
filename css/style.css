@@ -445,7 +445,9 @@ html,body{
   padding:10px 12px;
   color:var(--text);
   font-family:'Inter',sans-serif;
-  font-size:13px;
+  /* iOS Safari auto-zooms the page when a focused field's font is under
+     16px - keep it at 16px so focusing this textarea doesn't zoom in. */
+  font-size:16px;
   line-height:1.4;
   resize:vertical;
   outline:none;

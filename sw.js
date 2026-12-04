@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'stapel-v26';
+const CACHE_VERSION = 'stapel-v27';
 const PRECACHE = [
   './',
   './index.html',

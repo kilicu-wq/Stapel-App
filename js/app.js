@@ -394,6 +394,12 @@ async function restoreFromFile(file) {
 }
 
 function render() {
+  // Rebuilding the whole #app subtree on every change (e.g. a blurred
+  // Ergebnis field re-rendering to pick up its own new value) can leave
+  // the page shorter for an instant, which makes the browser clamp the
+  // scroll position down to the new max - i.e. "jump to the bottom".
+  // Restore the exact scroll position afterwards to prevent that.
+  const scrollY = window.scrollY;
   const app = document.getElementById('app');
   const day = DAYS.find(d => d.id === activeDay);
   const weekType = WEEK_TYPE[activeWeek];
@@ -513,6 +519,7 @@ function render() {
 
   app.innerHTML = html;
   attachHandlers();
+  window.scrollTo(0, scrollY);
 }
 
 function buildExportText() {
